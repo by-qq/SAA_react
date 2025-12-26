@@ -23,3 +23,20 @@ export const getAuthHeader = () => {
   const token = getAuthToken();
   return token ? { Authorization: `Bearer ${token}` } : {};
 };
+
+// 在现有代码后添加
+
+// 清除所有认证和聊天相关数据
+export const clearAllAuthData = () => {
+  localStorage.removeItem('auth_token');
+  localStorage.removeItem('username');
+  localStorage.removeItem('email');
+  localStorage.removeItem('current_session');
+  // 可以添加更多需要清理的数据
+};
+
+// 登出函数
+export const logoutUser = () => {
+  clearAllAuthData();
+  window.location.href = '/login'; // 强制刷新到登录页
+};

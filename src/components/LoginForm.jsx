@@ -20,27 +20,30 @@ const LoginForm = () => {
     }));
   };
 
-  const handleSubmit = async (e) => {
-    e.preventDefault();
-    setError('');
-    setLoading(true);
+    // 在 handleSubmit 函数中，登录成功后跳转到 /chat
+    const handleSubmit = async (e) => {
+      e.preventDefault();
+      setError('');
+      setLoading(true);
 
-    try {
-      // 发送登录请求
-      const response = await loginUser(credentials);
+      try {
+        // 发送登录请求
+        const response = await loginUser(credentials);
 
-      // 存储 token
-      setAuthToken(response.access_token);
+        // 存储 token
+        setAuthToken(response.access_token);
 
-      // 登录成功后跳转到仪表盘
-      navigate('/dashboard');
-    } catch (err) {
-      setError(err.message || '登录失败，请检查用户名和密码');
-    } finally {
-      setLoading(false);
-    }
-  };
+        // 存储用户信息（如果需要）
+        localStorage.setItem('username', credentials.username);
 
+        // 登录成功后跳转到聊天页面
+        navigate('/chat');
+      } catch (err) {
+        setError(err.message || '登录失败，请检查用户名和密码');
+      } finally {
+        setLoading(false);
+      }
+    };
   return (
     <div className="auth-form-container">
       <h2>用户登录</h2>
